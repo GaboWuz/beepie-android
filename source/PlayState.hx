@@ -744,7 +744,8 @@ class PlayState extends MusicBeatState
 			PlayStateChangeables.botPlay = true;
 		}
 
-    if (SONG.song == 'mine') {
+    FlxG.save.data.dodgeon = !FlxG.save.data.dodgeon;
+    if (SONG.song.toLowerCase() == 'mine') {
       FlxG.save.data.dodgeon = FlxG.save.data.dodgeon;
     } else {
       FlxG.save.data.dodgeon = !FlxG.save.data.dodgeon;
