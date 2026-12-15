@@ -24,33 +24,28 @@ class HitBox extends FlxSpriteGroup
   public function new()
   {
     super();
-
-    if (FlxG.save.data.dodgeon) { // bleh 2
-      if (FlxG.save.data.updodge){ //bleh
-        buttonLeft = buttonDown = buttonUp = buttonRight = buttonDodge = new FlxButton(0, 0);
     
-        add(buttonLeft = createHitbox(0, FlxG.height / 4 + 4.1, Std.int(FlxG.width / 4), Std.int(FlxG.height / 4 * 2.99), (FlxG.save.data.gagbox ? '0x8367F3' : '0xC24B99')));
-        add(buttonDown = createHitbox(FlxG.width / 4, FlxG.height / 4 + 4.1, Std.int(FlxG.width / 4), Std.int(FlxG.height / 4 * 2.99), (FlxG.save.data.gagbox ? '0x8367F3' : '0x00FFFF')));
-        add(buttonUp = createHitbox(FlxG.width / 2, FlxG.height / 4 + 4.1, Std.int(FlxG.width / 4), Std.int(FlxG.height / 4 * 2.99), (FlxG.save.data.gagbox ? '0x8367F3' : '0x12FA05')));
-        add(buttonRight = createHitbox(FlxG.width * 3 / 4, Std.int(FlxG.height / 4 + 4.1), Std.int(FlxG.width / 4), Std.int(FlxG.height / 4 * 2.99), (FlxG.save.data.gagbox ? '0x8367F3' : '0xF9393F')));
-        add(buttonDodge = createHitbox(0, 0, FlxG.width, Std.int(FlxG.height / 4 + 4.1), (FlxG.save.data.gagbox ? '0x8367F3' : '0xFFD700')));
+    var laneY = 0;
+    var laneHeight = FlxG.height;
+    var laneWidth = Std.int(FlxG.width / 4);
+    var dodgeColor = FlxG.save.data.gagbox ? '0x8367F3' : '0xFFD700';
+    if (FlxG.save.data.dodgeon) {
+      var dodgeHeight = Std.int(FlxG.height / 4);
+      if (FlxG.save.data.updodge) {
+        add(buttonDodge = createHitbox(0, 0, FlxG.width, dodgeHeight, dodgeColor));
+        laneY = dodgeHeight;
+        laneHeight -= dodgeHeight;
       } else {
-        buttonLeft = buttonDown = buttonUp = buttonRight = buttonDodge = new FlxButton(0, 0);
-    
-        add(buttonLeft = createHitbox(0, 0, Std.int(FlxG.width / 4), Std.int(FlxG.height / 4 * 2.87), (FlxG.save.data.gagbox ? '0x8367F3' : '0xC24B99')));
-        add(buttonDown = createHitbox(FlxG.width / 4, 0, Std.int(FlxG.width / 4), Std.int(FlxG.height / 4 * 2.87), (FlxG.save.data.gagbox ? '0x8367F3' : '0x00FFFF')));
-        add(buttonUp = createHitbox(FlxG.width / 2, 0, Std.int(FlxG.width / 4), Std.int(FlxG.height / 4 * 2.87), (FlxG.save.data.gagbox ? '0x8367F3' : '0x12FA05')));
-        add(buttonRight = createHitbox(FlxG.width * 3 / 4, 0, Std.int(FlxG.width / 4), Std.int(FlxG.height / 4 * 2.87), (FlxG.save.data.gagbox ? '0x8367F3' : '0xF9393F')));
-        add(buttonDodge = createHitbox(0, FlxG.height / 4 * 2.87, FlxG.width, Std.int(FlxG.height / 4 * 2.87), (FlxG.save.data.gagbox ? '0x8367F3'  :'0xFFD700')));
+      laneHeight -= dodgeHeight;
+        add(buttonDodge = createHitbox(0, laneHeight, FlxG.width, dodgeHeight, dodgeColor));
       }
     } else {
-      buttonLeft = buttonDown = buttonUp = buttonRight = new FlxButton(0, 0);
-
-      add(buttonLeft = createHitbox(0, 0, Std.int(FlxG.width / 4), FlxG.height, (FlxG.save.data.gagbox ? '0x8367F3' : '0xC24B99')));
-      add(buttonDown = createHitbox(FlxG.width / 4, 0, Std.int(FlxG.width / 4), FlxG.height, (FlxG.save.data.gagbox ? '0x8367F3' : '0x00FFFF')));
-      add(buttonUp = createHitbox(FlxG.width / 2, 0, Std.int(FlxG.width / 4), FlxG.height, (FlxG.save.data.gagbox ? '0x8367F3' : '0x12FA05')));
-      add(buttonRight = createHitbox(FlxG.width * 3 / 4, 0, Std.int(FlxG.width / 4), FlxG.height, (FlxG.save.data.gagbox ? '0x8367F3' : '0xF9393F')));
+      buttonDodge = null;
     }
+    add(buttonLeft = createHitbox(0, laneY, laneWidth, laneHeight, (FlxG.save.data.gagbox ? '0x8367F3' : '0xC24B99')));
+    add(buttonDown = createHitbox(laneWidth, laneY, laneWidth, laneHeight, (FlxG.save.data.gagbox ? '0x8367F3' : '0x00FFFF')));
+    add(buttonUp = createHitbox(laneWidth * 2, laneY, laneWidth, laneHeight, (FlxG.save.data.gagbox ? '0x8367F3' : '0x12FA05')));
+    add(buttonRight = createHitbox(laneWidth * 3, laneY, FlxG.width - laneWidth * 3, laneHeight, (FlxG.save.data.gagbox ? '0x8367F3' : '0xF9393F')));
 
     scrollFactor.set();
   }
