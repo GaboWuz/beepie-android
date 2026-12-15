@@ -321,6 +321,7 @@ class NewDialogueBox extends FlxSpriteGroup
 
 	var dialogueOpened:Bool = false;
 	var dialogueStarted:Bool = false;
+  var canTouch:Bool = true;
 
 	override function update(elapsed:Float)
 	{
@@ -344,9 +345,11 @@ class NewDialogueBox extends FlxSpriteGroup
 			dialogueStarted = true;
 		}
 
-		if (PlayerSettings.player1.controls.BACK #if android || FlxG.android.justReleased.BACK #end && dialogueStarted && !isEnding)
+		if (FlxG.android.justReleased.BACK && dialogueStarted && !isEnding)
 		{
 			isEnding = true;
+
+      canTouch = false;
 
 			remove(black);
 
@@ -384,15 +387,15 @@ class NewDialogueBox extends FlxSpriteGroup
 			});
 		}
 
-    #if mobile
-        var jusTouched:Bool = false;
+      var jusTouched:Bool = false;
 
+      if (canTouch) {
         for (touch in FlxG.touches.list)
           if (touch.justPressed)
             jusTouched = true;
-        #end
+      }
 
-		if (PlayerSettings.player1.controls.ACCEPT #if mobile || jusTouched #end && dialogueStarted == true)
+		if (jusTouched && dialogueStarted == true)
 		{
 			remove(dialogue);
 				
