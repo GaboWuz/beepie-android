@@ -744,13 +744,6 @@ class PlayState extends MusicBeatState
 			PlayStateChangeables.botPlay = true;
 		}
 
-    FlxG.save.data.dodgeon = !FlxG.save.data.dodgeon;
-    if (SONG.song.toLowerCase() == 'mine') {
-      FlxG.save.data.dodgeon = FlxG.save.data.dodgeon;
-    } else {
-      FlxG.save.data.dodgeon = !FlxG.save.data.dodgeon;
-    }
-
 		trace('uh ' + PlayStateChangeables.safeFrames);
 
 		trace("SF CALC: " + Math.floor((PlayStateChangeables.safeFrames / 60) * 1000));
@@ -933,6 +926,8 @@ class PlayState extends MusicBeatState
 		// UI_camera.zoom = 1;
 
     #if mobile
+    // caso carregar antes, agora e gg, eu espero.
+    FlxG.save.data.dodgeon = (SONG.song.toLowerCase() == 'mine' ? FlxG.save.data.dodgeon : !FlxG.save.data.dodgeon);
 		addMControls();
 		#end
 

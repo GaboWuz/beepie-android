@@ -30,6 +30,9 @@ class CreditState extends MusicBeatState
 	//NAMES
 	#if !switch
 	var optionShit:Array<String> = [
+    'gaboxey',
+    'idklool',
+    'starnova',
 		'valengarfy',
 		'brn',
 		'blueby',
@@ -42,6 +45,9 @@ class CreditState extends MusicBeatState
 	    'fore',];
 	#else
 	var optionShit:Array<String> = [
+    'gaboxey',
+    'idklool',
+    'starnova',
 		'valengarfy',
 		'brn',
 		'blueby',
@@ -56,6 +62,9 @@ class CreditState extends MusicBeatState
 	//ROLES
 	#if !switch
 	var credinfolist:Array<String> = [
+    'Porter dessa caramba',
+    'Controles legais',
+    'Testou essa caramba',
 		'Creator, Artist and Animator',
 		'Main Coder',
 		'Musician',
@@ -68,6 +77,9 @@ class CreditState extends MusicBeatState
 	    'Thanks for helping with animations',];
 	#else
 	var credinfolist:Array<String> = [
+    'Porter dessa caramba',
+    'Controles legais',
+    'Testou essa caramba',
 		'Creator, Artist and Animator',
 		'Main Coder',
 		'Musician',
@@ -82,6 +94,9 @@ class CreditState extends MusicBeatState
 	//ICONS
 	#if !switch
 	var crediconlist:Array<String> = [
+    'GABO',
+    'IDK',
+    'STAR',
 		'VALEN',
 		'BRN',
 		'BLUBI',
@@ -94,6 +109,9 @@ class CreditState extends MusicBeatState
 	    'FORE',];
 	#else
 	var crediconlist:Array<String> = [
+    'GABO',
+    'IDK',
+    'STAR',
 		'VALEN',
 		'BRN',
 		'BLUBI',
@@ -264,6 +282,24 @@ class CreditState extends MusicBeatState
 
 					switch (daChoice)
 					{
+            case 'gaboxey':
+							#if linux
+							Sys.command('/usr/bin/xdg-open', ["https://www.youtube.com/@gaboxey", "&"]);
+							#else
+							FlxG.openURL('https://www.youtube.com/@gaboxey');
+							#end
+						case 'idklool':
+							#if linux
+							Sys.command('/usr/bin/xdg-open', ["https://www.youtube.com/@idklool122", "&"]);
+							#else
+							FlxG.openURL('https://www.youtube.com/@idklool122');
+							#end
+						case 'starnova':
+							#if linux
+							Sys.command('/usr/bin/xdg-open', ["https://www.youtube.com/@StarNovaOficial", "&"]);
+							#else
+							FlxG.openURL('https://www.youtube.com/@StarNovaOficial');
+							#end
 						case 'valengarfy':
 							#if linux
 							Sys.command('/usr/bin/xdg-open', ["https://twitter.com/oh_pls_jsjss", "&"]);
@@ -357,34 +393,43 @@ class CreditState extends MusicBeatState
 
 		switch (curSelected) //not the smartest way to do this but it works
 		{
-			case 0:
+      case 0:
+				creditRoleText.text = "Portou essa Caramba!!!!!!";
+				creditNameText.text = "Gaboxey";
+			case 1:
+				creditRoleText.text = "Yummy controles bons, quero comer";	
+				creditNameText.text = "Idklool";
+			case 2:
+				creditRoleText.text = "Ela me ajudou a ver meus erros do passado";
+				creditNameText.text = "Starnova";
+			case 3:
 				creditRoleText.text = "Creator, Artist and Animator";
 				creditNameText.text = "Valengarfy";
-			case 1:
+			case 4:
 				creditRoleText.text = "Main Coder";	
 				creditNameText.text = "BRN101";
-			case 2:
+			case 5:
 				creditRoleText.text = "Musician";
 				creditNameText.text = "Blueby87";
-			case 3:
+			case 6:
 				creditRoleText.text = "Coder";
 				creditNameText.text = "Stickman";
-			case 4:
+			case 7:
 				creditRoleText.text = "Charter";
 				creditNameText.text = "Springy teze";
-			case 5:
+			case 8:
 				creditRoleText.text = "Charter";
 				creditNameText.text = "Koichis";
-			case 6:
+			case 9:
 				creditRoleText.text = "Musician";
 				creditNameText.text = "Kimakurus";
-			case 7:
+			case 10:
 				creditRoleText.text = "Co-Creator, Artist and Beepie Voice";
 				creditNameText.text = "Sickaric";
-			case 8:
+			case 11:
 				creditRoleText.text = "Thanks for the last song";
 				creditNameText.text = "bbpanzu"; //checkpoint
-			case 9:
+			case 12:
 				creditRoleText.text = "Thanks for helping with animations";
 				creditNameText.text = "Fore8040";
 			
