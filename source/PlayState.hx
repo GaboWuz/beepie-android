@@ -638,6 +638,7 @@ class PlayState extends MusicBeatState
 				dad.y -= 40;
 				dad.scale.set(0.87, 0.87);
 			case 'beepie-unu':
+        FlxG.save.data.dodgeon = !FlxG.save.data.dodgeon;
 				camPos.y += 400;
 				camPos.x += 400;
 				dad.x += 320;
@@ -650,6 +651,7 @@ class PlayState extends MusicBeatState
 				dad.y += 40;
 				dad.scale.set(1.1, 1.1);
 			case 'beepie-mine':
+        FlxG.save.data.dodgeon = FlxG.save.data.dodgeon;
 				camPos.y += 400;
 				camPos.x += 400;
 				dad.x -= 200;
@@ -1008,12 +1010,6 @@ class PlayState extends MusicBeatState
 		{
 			switch (curSong.toLowerCase())
 			{
-        case 'mine':
-          FlxG.save.data.dodgeon = FlxG.save.data.dodgeon;
-					startCountdown();
-				case 'its-ok':
-          FlxG.save.data.dodgeon = !FlxG.save.data.dodgeon;
-          startCountdown();
 				default:
 					startCountdown();
 			}
