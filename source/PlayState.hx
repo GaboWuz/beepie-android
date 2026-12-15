@@ -1008,6 +1008,12 @@ class PlayState extends MusicBeatState
 		{
 			switch (curSong.toLowerCase())
 			{
+        case 'mine':
+          FlxG.save.data.dodgeon = FlxG.save.data.dodgeon;
+					startCountdown();
+				case 'its-ok':
+          FlxG.save.data.dodgeon = !FlxG.save.data.dodgeon;
+          startCountdown();
 				default:
 					startCountdown();
 			}
