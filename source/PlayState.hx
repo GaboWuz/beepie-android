@@ -974,7 +974,6 @@ class PlayState extends MusicBeatState
 				case 'thorns':
 					schoolIntro(doof);
 				case 'stalker':
-          FlxG.save.data.dodgeon = !FlxG.save.data.dodgeon;
 					newIntro(newdoof);
 				case 'together-forever':
 					var blackScreen:FlxSprite = new FlxSprite(-570, -300).makeGraphic(Std.int(FlxG.width * 2), Std.int(FlxG.height * 2), FlxColor.BLACK);
@@ -3199,8 +3198,6 @@ class PlayState extends MusicBeatState
 					});
 				}
 		 
-				if (KeyBinds.gamepad && !FlxG.keys.justPressed.ANY)
-				{
 					// PRESSES, check for note hits
 					if (pressArray.contains(true) && generatedMusic)
 					{
@@ -3247,50 +3244,50 @@ class PlayState extends MusicBeatState
 							FlxG.log.add("killing dumb ass note at " + note.strumTime);
 							note.kill();
 							notes.remove(note, true);
-							note.destroy();
-						}
-			
-						possibleNotes.sort((a, b) -> Std.int(a.strumTime - b.strumTime));
-						if (perfectMode)
-							goodNoteHit(possibleNotes[0]);
-						else if (possibleNotes.length > 0)
-						{
-							if (!FlxG.save.data.ghost)
-							{
-								for (shit in 0...pressArray.length)
-									{ // if a direction is hit that shouldn't be
-										if (pressArray[shit] && !directionList.contains(shit))
-											noteMiss(shit, null);
-									}
-							}
-							for (coolNote in possibleNotes)
-							{
-								if (pressArray[coolNote.noteData])
-								{
-									if (mashViolations != 0)
-										mashViolations--;
-									scoreTxt.color = FlxColor.WHITE;
-									var noteDiff:Float = -(coolNote.strumTime - Conductor.songPosition);
-									anas[coolNote.noteData].hit = true;
-									anas[coolNote.noteData].hitJudge = Ratings.CalculateRating(noteDiff, Math.floor((PlayStateChangeables.safeFrames / 60) * 1000));
-									anas[coolNote.noteData].nearestNote = [coolNote.strumTime,coolNote.noteData,coolNote.sustainLength];
-									goodNoteHit(coolNote);
-								}
-							}
-						}
-						else if (!FlxG.save.data.ghost)
-							{
-								for (shit in 0...pressArray.length)
-									if (pressArray[shit])
-										noteMiss(shit, null);
-							}
-					}
+            note.destroy();
+          }
+    
+          possibleNotes.sort((a, b) -> Std.int(a.strumTime - b.strumTime));
+          if (perfectMode)
+            goodNoteHit(possibleNotes[0]);
+          else if (possibleNotes.length > 0)
+          {
+            if (!FlxG.save.data.ghost)
+            {
+              for (shit in 0...pressArray.length)
+                { // if a direction is hit that shouldn't be
+                  if (pressArray[shit] && !directionList.contains(shit))
+                    noteMiss(shit, null);
+                }
+            }
+            for (coolNote in possibleNotes)
+            {
+              if (pressArray[coolNote.noteData])
+              {
+                if (mashViolations != 0)
+                  mashViolations--;
+                scoreTxt.color = FlxColor.WHITE;
+                var noteDiff:Float = -(coolNote.strumTime - Conductor.songPosition);
+                anas[coolNote.noteData].hit = true;
+                anas[coolNote.noteData].hitJudge = Ratings.CalculateRating(noteDiff, Math.floor((PlayStateChangeables.safeFrames / 60) * 1000));
+                anas[coolNote.noteData].nearestNote = [coolNote.strumTime,coolNote.noteData,coolNote.sustainLength];
+                goodNoteHit(coolNote);
+              }
+            }
+          }
+          else if (!FlxG.save.data.ghost)
+            {
+              for (shit in 0...pressArray.length)
+                if (pressArray[shit])
+                  noteMiss(shit, null);
+            }
+        }
 
-					if (!loadRep)
-						for (i in anas)
-							if (i != null)
-								replayAna.anaArray.push(i); // put em all there
-				}
+        if (!loadRep)
+          for (i in anas)
+            if (i != null)
+              replayAna.anaArray.push(i); // put em all there
+				
 				notes.forEachAlive(function(daNote:Note)
 				{
 					if(PlayStateChangeables.useDownscroll && daNote.y > strumLine.y ||
