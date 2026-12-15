@@ -638,7 +638,6 @@ class PlayState extends MusicBeatState
 				dad.y -= 40;
 				dad.scale.set(0.87, 0.87);
 			case 'beepie-unu':
-        FlxG.save.data.dodgeon = !FlxG.save.data.dodgeon;
 				camPos.y += 400;
 				camPos.x += 400;
 				dad.x += 320;
@@ -651,7 +650,6 @@ class PlayState extends MusicBeatState
 				dad.y += 40;
 				dad.scale.set(1.1, 1.1);
 			case 'beepie-mine':
-        FlxG.save.data.dodgeon = FlxG.save.data.dodgeon;
 				camPos.y += 400;
 				camPos.x += 400;
 				dad.x -= 200;
@@ -745,6 +743,12 @@ class PlayState extends MusicBeatState
 			PlayStateChangeables.safeFrames = rep.replay.sf;
 			PlayStateChangeables.botPlay = true;
 		}
+
+    if (SONG.song == 'mine') {
+      FlxG.save.data.dodgeon = FlxG.save.data.dodgeon;
+    } else {
+      FlxG.save.data.dodgeon = !FlxG.save.data.dodgeon;
+    }
 
 		trace('uh ' + PlayStateChangeables.safeFrames);
 
@@ -995,10 +999,8 @@ class PlayState extends MusicBeatState
 						});
 					});
 				case 'mine':
-          FlxG.save.data.dodgeon = FlxG.save.data.dodgeon;
 					newIntro(newdoof);
 				case 'its-ok':
-          FlxG.save.data.dodgeon = !FlxG.save.data.dodgeon;
 					newIntro(newdoof);
 				case 'that-i-need':
 					newIntro(newdoof);
@@ -3126,7 +3128,7 @@ class PlayState extends MusicBeatState
 					//Dodge code, yes it's bad but oh well. -Haz
 					//var dodgeButton = controls.ACCEPT; //I have no idea how to add custom controls so fuck it. -Haz
 		
-					if(FlxG.keys.justPressed.SPACE #if android || mcontrols.hitbox.buttonDodge.justPressed #end)
+					if(FlxG.keys.justPressed.SPACE)
 						trace('butttonpressed');
 		
 					if(FlxG.keys.justPressed.SPACE #if android || mcontrols.hitbox.buttonDodge.justPressed #end && !bfDodging && bfCanDodge){
