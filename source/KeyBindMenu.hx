@@ -7,6 +7,7 @@ import flixel.input.gamepad.FlxGamepad;
 import flixel.util.FlxAxes;
 import flixel.FlxSubState;
 import Options.Option;
+import Controls.Control;
 import flixel.input.FlxInput;
 import flixel.input.keyboard.FlxKey;
 import flixel.FlxG;
@@ -29,7 +30,7 @@ import flixel.input.FlxKeyManager;
 
 using StringTools;
 
-class KeyBindMenu extends MusicBeatState
+class KeyBindMenu extends MusicBeatSubstate
 {
 
     var keyTextDisplay:FlxText;

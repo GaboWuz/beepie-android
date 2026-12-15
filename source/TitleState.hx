@@ -1,6 +1,5 @@
 package;
 
-import polymod.fs.SysFileSystem;
 import lime.system.System;
 #if sys
 import smTools.SMFile;
