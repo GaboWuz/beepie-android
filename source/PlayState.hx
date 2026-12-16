@@ -3124,31 +3124,28 @@ class PlayState extends MusicBeatState
 		
 					if(FlxG.keys.justPressed.SPACE)
 						trace('butttonpressed');
-          if (mcontrols != null) {
-  					if(mcontrols.hitbox.buttonDodge.justPressed || FlxG.keys.justPressed.SPACE && !bfDodging && bfCanDodge){
-  						trace('DODGE START!');
-  						bfDodging = true;
-  						bfCanDodge = false;
-  		
-  						boyfriend.playAnim('dodge');
-  		
-  						//FlxG.sound.play(Paths.sound('dodge01'));
-  		
-  						//Wait, then set bfDodging back to false. -Haz
-  						new FlxTimer().start(0.225, function(tmr:FlxTimer)
-  						{
-  							bfDodging=false;
-  							trace('DODGE END!');
-  							//Cooldown timer so you can't keep spamming it.
-  							new FlxTimer().start(0.1225, function(tmr:FlxTimer)
-  							{
-  								bfCanDodge=true;
-  								trace('DODGE RECHARGED!');
-  							});
-  						});
-            } else {
-              boyfriend.playAnim('dodge');
-            }
+          
+          if(/* mcontrols.hitbox.buttonDodge.justPressed ||*/ FlxG.keys.justPressed.SPACE && !bfDodging && bfCanDodge){
+            trace('DODGE START!');
+            bfDodging = true;
+            bfCanDodge = false;
+    
+            boyfriend.playAnim('dodge');
+    
+            //FlxG.sound.play(Paths.sound('dodge01'));
+    
+            //Wait, then set bfDodging back to false. -Haz
+            new FlxTimer().start(0.225, function(tmr:FlxTimer)
+            {
+              bfDodging=false;
+              trace('DODGE END!');
+              //Cooldown timer so you can't keep spamming it.
+              new FlxTimer().start(0.1225, function(tmr:FlxTimer)
+              {
+                bfCanDodge=true;
+                trace('DODGE RECHARGED!');
+              });
+            });
 					}
 				}
 				// control arrays, order L D R U
