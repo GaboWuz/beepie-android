@@ -67,6 +67,7 @@ class MusicBeatState extends FlxUIState
 	{
 	  mcontrols = new Mobilecontrols();
 
+	// mas que raios é isso? 🥀  - idklool
     FlxG.save.data.dodgeon = !FlxG.save.data.dodgeon;
     if (PlayState.SONG.song.toLowerCase() == 'mine') {
       FlxG.save.data.dodgeon = FlxG.save.data.dodgeon;
