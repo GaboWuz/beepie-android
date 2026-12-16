@@ -2613,8 +2613,8 @@ class PlayState extends MusicBeatState
 		#end
 	}
 
-	{
 	function MINE_ATTACK(state:Bool = false):Void //nimumecanica
+	{
 		trace("HE ATACC!!!!");
 		if(state){
 			FlxG.sound.play(Paths.sound('Flame'), 0.9);
@@ -3130,6 +3130,7 @@ class PlayState extends MusicBeatState
 						bfDodging = true;
 						bfCanDodge = false;
 		
+						boyfriend.playAnim('dodge');
 		
 						//FlxG.sound.play(Paths.sound('dodge01'));
 		
@@ -3280,6 +3281,11 @@ class PlayState extends MusicBeatState
             }
         }
 
+        if (!loadRep)
+          for (i in anas)
+            if (i != null)
+              replayAna.anaArray.push(i); // put em all there
+				
 				notes.forEachAlive(function(daNote:Note)
 				{
 					if(PlayStateChangeables.useDownscroll && daNote.y > strumLine.y ||
