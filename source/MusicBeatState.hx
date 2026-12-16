@@ -65,6 +65,14 @@ class MusicBeatState extends FlxUIState
 	public function addMControls()
 	{
 	  mcontrols = new Mobilecontrols();
+
+    FlxG.save.data.dodgeon
+    if (SONG.song.toLowerCase() == 'mine') {
+      FlxG.save.data.dodgeon = FlxG.save.data.dodgeon;
+    } else {
+      FlxG.save.data.dodgeon = !FlxG.save.data.dodgeon;
+    }
+    
 	  switch (mcontrols.mode.toLowerCase())
 	  {
 	    case 'vpad_right' | 'vpad_left' | 'vpad_custom':

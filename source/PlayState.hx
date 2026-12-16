@@ -926,8 +926,6 @@ class PlayState extends MusicBeatState
 		// UI_camera.zoom = 1;
 
     #if mobile
-    // caso carregar antes, agora e gg, eu espero.
-    FlxG.save.data.dodgeon = (SONG.song.toLowerCase() == 'mine' ? FlxG.save.data.dodgeon : !FlxG.save.data.dodgeon);
 		addMControls();
 		#end
 
@@ -3126,8 +3124,8 @@ class PlayState extends MusicBeatState
 		
 					if(FlxG.keys.justPressed.SPACE)
 						trace('butttonpressed');
-		
-					if(FlxG.keys.justPressed.SPACE #if android || mcontrols.hitbox.buttonDodge.justPressed #end && !bfDodging && bfCanDodge){
+
+					if(FlxG.keys.justPressed.SPACE #if android || mcontrols != null && mcontrols.hitbox.buttonDodge.justPressed #end && !bfDodging && bfCanDodge){
 						trace('DODGE START!');
 						bfDodging = true;
 						bfCanDodge = false;
