@@ -14,6 +14,7 @@ import flixel.math.FlxRect;
 import flixel.util.FlxTimer;
 #if mobile
 import flixel.FlxCamera;
+import PlayState;
 import flixel.input.actions.FlxActionInput;
 import mobile.FlxVirtualPad;
 import mobile.HitBox;
@@ -67,7 +68,7 @@ class MusicBeatState extends FlxUIState
 	  mcontrols = new Mobilecontrols();
 
     FlxG.save.data.dodgeon = !FlxG.save.data.dodgeon;
-    if (SONG.song.toLowerCase() == 'mine') {
+    if (PlayState.SONG.song.toLowerCase() == 'mine')
       FlxG.save.data.dodgeon = FlxG.save.data.dodgeon;
     } else {
       FlxG.save.data.dodgeon = !FlxG.save.data.dodgeon;
