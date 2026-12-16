@@ -25,6 +25,7 @@ class HitBox extends FlxSpriteGroup
   {
     super();
 
+    // eu quando faço um fucking enum para o burro (aka gabo) ir lá e usar FlxSave em vez do enum 🙏 - idklool
     if (FlxG.save.data.dodgeon) { // bleh 2
       if (FlxG.save.data.updodge){ //bleh
         buttonLeft = buttonDown = buttonUp = buttonRight = buttonDodge = new FlxButton(0, 0);
