@@ -3139,7 +3139,7 @@ class PlayState extends MusicBeatState
 					if(FlxG.keys.justPressed.SPACE)
 						trace('butttonpressed');
           
-          if(mcontrols.hitbox.buttonDodge.justPressed || FlxG.keys.justPressed.SPACE && !bfDodging && bfCanDodge){
+          if((mcontrols.hitbox != null && mcontrols.hitbox.buttonDodge != null && mcontrols.hitbox.buttonDodge.justPressed) || FlxG.keys.justPressed.SPACE && !bfDodging && bfCanDodge){
             trace('DODGE START!');
             bfDodging = true;
             bfCanDodge = false;
@@ -3295,11 +3295,6 @@ class PlayState extends MusicBeatState
             }
         }
 
-        if (!loadRep)
-          for (i in anas)
-            if (i != null)
-              replayAna.anaArray.push(i); // put em all there
-				
 				notes.forEachAlive(function(daNote:Note)
 				{
 					if(PlayStateChangeables.useDownscroll && daNote.y > strumLine.y ||
