@@ -62,6 +62,7 @@ import openfl.display.StageQuality;
 import openfl.filters.ShaderFilter;
 #if mobile
 import mobile.HitBox.HitboxType;
+import mobile.HitBox;
 #end
 
 #if windows
@@ -245,7 +246,7 @@ class PlayState extends MusicBeatState
 
 	private var executeModchart = false;
 
-  var songName:String = "";
+  var songNickname:String = "";
 
 	// API stuff
 	
@@ -306,7 +307,7 @@ class PlayState extends MusicBeatState
 
 		iconRPC = SONG.player2;
 
-    songName = SONG.song.toLowerCase();
+    songNickname = SONG.song.toLowerCase();
 
 		// To avoid having duplicate images in Discord assets
 		switch (iconRPC)
@@ -933,7 +934,7 @@ class PlayState extends MusicBeatState
 		// UI_camera.zoom = 1;
 
     #if mobile
-    if (songName == 'mine') { // talvez?
+    if (songNickname == 'mine') { // talvez?
       HitBox.hitboxUh = DODGE;
     } else {
       HitBox.hitboxUh = DEFAULT;
