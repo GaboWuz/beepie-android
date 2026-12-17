@@ -2672,8 +2672,7 @@ class PlayState extends MusicBeatState
 		inCutscene = true;
 
 		var filepath:String = Paths.video(name);
-		if(!OpenFlAssets.exists(filepath);
-		{
+		if(!OpenFlAssets.exists(filepath)) {
 			FlxG.log.warn('Couldnt find video file: ' + name);
 			if(endingSong) endSong();
 			else startCountdown();
@@ -2682,14 +2681,14 @@ class PlayState extends MusicBeatState
 
 		var video:MP4Handler = new MP4Handler();
 		video.playVideo(filepath);
-		video.finishCallback = function()
-		{
+		video.finishCallback = function() {
 			FlxTransitionableState.skipNextTransIn = true;
 			FlxTransitionableState.skipNextTransOut = true;
 			prevCamFollow = camFollow;
 			
 			PlayState.SONG = Song.loadFromJson(poop, PlayState.storyPlaylist[0]);
 			FlxG.sound.music.stop();
+      inCutscene = false;
 			
 			LoadingState.loadAndSwitchState(new PlayState());
 		}
