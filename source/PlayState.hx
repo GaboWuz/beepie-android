@@ -15,6 +15,7 @@ import openfl.utils.AssetType;
 import lime.graphics.Image;
 import flixel.graphics.FlxGraphic;
 import openfl.utils.AssetManifest;
+import openfl.utils.Assets as OpenFlAssets;
 import openfl.utils.AssetLibrary;
 import flixel.system.FlxAssets;
 
@@ -72,6 +73,8 @@ import Discord.DiscordClient;
 import Sys;
 import sys.FileSystem;
 #end
+  
+import VideoHandler as MP4Handler;
 
 using StringTools;
 
@@ -153,6 +156,7 @@ class PlayState extends MusicBeatState
 	private var totalPlayed:Int = 0;
 	private var ss:Bool = false;
 
+  public var endingSong:Bool = false;
 
 	private var healthBarBG:FlxSprite;
 	private var healthBar:FlxBar;
@@ -2663,6 +2667,34 @@ class PlayState extends MusicBeatState
 		});
 	}
 
+  public function startVideo(name:String)
+	{
+		inCutscene = true;
+
+		var filepath:String = Paths.video(name);
+		if(!OpenFlAssets.exists(filepath);
+		{
+			FlxG.log.warn('Couldnt find video file: ' + name);
+			if(endingSong) endSong();
+			else startCountdown();
+			return;
+		}
+
+		var video:MP4Handler = new MP4Handler();
+		video.playVideo(filepath);
+		video.finishCallback = function()
+		{
+			FlxTransitionableState.skipNextTransIn = true;
+			FlxTransitionableState.skipNextTransOut = true;
+			prevCamFollow = camFollow;
+			
+			PlayState.SONG = Song.loadFromJson(poop, PlayState.storyPlaylist[0]);
+			FlxG.sound.music.stop();
+			
+			LoadingState.loadAndSwitchState(new PlayState());
+		}
+  }
+
 	function endSong():Void
 	{
 		FlxG.stage.removeEventListener(KeyboardEvent.KEY_DOWN,handleInput);
@@ -2682,6 +2714,7 @@ class PlayState extends MusicBeatState
 		#end
 
 		canPause = false;
+    endingSong = true;
 		FlxG.sound.music.volume = 0;
 		vocals.volume = 0;
     #if mobile
@@ -2785,15 +2818,7 @@ class PlayState extends MusicBeatState
 					switch(SONG.song.toLowerCase())
 					{
 						case 'stalker':
-							FlxTransitionableState.skipNextTransIn = true;
-							FlxTransitionableState.skipNextTransOut = true;
-							prevCamFollow = camFollow;
-			
-							PlayState.SONG = Song.loadFromJson(poop, PlayState.storyPlaylist[0]);
-							FlxG.sound.music.stop();
-			
-			
-							LoadingState.loadAndSwitchState(new PlayState());
+              startVideo('Cutscene1');
 						default:
 							FlxTransitionableState.skipNextTransIn = true;
 							FlxTransitionableState.skipNextTransOut = true;

@@ -38,10 +38,11 @@
         "version": "2.4.0"
       },
     {
-        "name": "hxCodec",
-        "type": "haxelib",
-        "version": "2.6.1"
-      },
+      "name": "hxCodec",
+      "type": "git",
+      "ref": "main",
+      "url": "https://github.com/Idklel01/hxCodec-but-it-works-xd"
+    },
     {
       "name": "newgrounds",
       "type": "haxelib",
