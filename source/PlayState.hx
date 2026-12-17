@@ -60,6 +60,9 @@ import lime.utils.Assets;
 import openfl.display.BlendMode;
 import openfl.display.StageQuality;
 import openfl.filters.ShaderFilter;
+#if mobile
+import mobile.HitBox.HitboxType;
+#end
 
 #if windows
 import Discord.DiscordClient;
@@ -242,6 +245,8 @@ class PlayState extends MusicBeatState
 
 	private var executeModchart = false;
 
+  var songName:String = "";
+
 	// API stuff
 	
 	public function addObject(object:FlxBasic) { add(object); }
@@ -300,6 +305,8 @@ class PlayState extends MusicBeatState
 		storyDifficultyText = CoolUtil.difficultyFromInt(storyDifficulty);
 
 		iconRPC = SONG.player2;
+
+    songName = SONG.song.toLowerCase();
 
 		// To avoid having duplicate images in Discord assets
 		switch (iconRPC)
@@ -926,6 +933,12 @@ class PlayState extends MusicBeatState
 		// UI_camera.zoom = 1;
 
     #if mobile
+    if (songName == 'mine') { // talvez?
+      HitBox.hitboxUh = DODGE;
+    } else {
+      HitBox.hitboxUh = DEFAULT;
+    }
+    
 		addMControls();
 		#end
 
@@ -3125,7 +3138,7 @@ class PlayState extends MusicBeatState
 					if(FlxG.keys.justPressed.SPACE)
 						trace('butttonpressed');
           
-          if(/* mcontrols.hitbox.buttonDodge.justPressed ||*/ FlxG.keys.justPressed.SPACE && !bfDodging && bfCanDodge){
+          if(mcontrols.hitbox.buttonDodge.justPressed || FlxG.keys.justPressed.SPACE && !bfDodging && bfCanDodge){
             trace('DODGE START!');
             bfDodging = true;
             bfCanDodge = false;
