@@ -307,8 +307,6 @@ class PlayState extends MusicBeatState
 
 		iconRPC = SONG.player2;
 
-    songNickname = SONG.song.toLowerCase();
-
 		// To avoid having duplicate images in Discord assets
 		switch (iconRPC)
 		{
@@ -336,6 +334,8 @@ class PlayState extends MusicBeatState
 		// Updating Discord Rich Presence.
 		DiscordClient.changePresence(detailsText + " " + SONG.song + " (" + storyDifficultyText + ") " + Ratings.GenerateLetterRank(accuracy), "\nAcc: " + HelperFunctions.truncateFloat(accuracy, 2) + "% | Score: " + songScore + " | Misses: " + misses  , iconRPC);
 		#end
+
+    songNickname = SONG.song.toLowerCase(); // burrei
 
 
 		// var gameCam:FlxCamera = FlxG.camera;
